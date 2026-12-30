@@ -1,6 +1,6 @@
 # JobSearch
 
-Anannya Chamat's Product Analyst job search: resume-to-role matching, an interactive tracker, and a 60-day plan (Dec 30, 2026 – Feb 27, 2027).
+Anannya Chamat's Product Analyst job search: resume-to-role matching, an interactive tracker, and a 60-day interview-prep plan (Dec 30, 2026 – Feb 27, 2027).
 
 ## Layout
 - `resume/` — source resume

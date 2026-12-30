@@ -159,8 +159,8 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 <header class="top">
   <div class="wrap">
     <div class="eyebrow">Job search · Product Analyst · Irving, TX · open to relocate</div>
-    <h1>Anannya Chamat: target roles and 60-day plan</h1>
-    <p class="lede">30 current openings scored against her resume, plus the plan that turns them into offers by late February 2027. Track each application here and the funnel at the top of Roles updates itself.</p>
+    <h1>Anannya Chamat: target roles and interview prep</h1>
+    <p class="lede">30 current openings scored against her resume, plus a 60-day interview-prep plan that runs to late February 2027. Track each application here and the funnel at the top of Roles updates itself.</p>
     <div class="chips">
       <span class="chip">3+ yrs product analytics</span><span class="chip">PayPal · Capgemini</span><span class="chip">SQL · Python · Amplitude · Mixpanel</span><span class="chip">A/B testing</span><span class="chip">MS IS, UT Arlington '26</span>
     </div>
@@ -170,7 +170,7 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
     <a href="#roles" data-view="roles">Roles</a>
-    <a href="#plan" data-view="plan">60-day plan</a>
+    <a href="#plan" data-view="plan">60-day prep plan</a>
     <a href="#prep" data-view="prep">Interview prep</a>
     <a href="#outreach" data-view="outreach">Outreach kit</a>
   </div>
@@ -221,11 +221,11 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
     <section class="view" id="view-plan" hidden>
       <div class="progress" id="progress"></div>
       <div class="kpis">
-        <div class="kpi"><b>15</b><span>tailored applications a week</span></div>
-        <div class="kpi"><b>10</b><span>referral or hiring-manager messages a week</span></div>
-        <div class="kpi"><b>5</b><span>coffee chats a week from week 3</span></div>
-        <div class="kpi"><b>2</b><span>mock interviews a week from week 4</span></div>
-        <div class="kpi"><b>45 min</b><span>SQL practice a day</span></div>
+        <div class="kpi"><b>3</b><span>timed SQL problems a day</span></div>
+        <div class="kpi"><b>3</b><span>product cases a week, out loud</span></div>
+        <div class="kpi"><b>2</b><span>full mock interviews a week from day 36</span></div>
+        <div class="kpi"><b>7</b><span>STAR stories polished by day 7</span></div>
+        <div class="kpi"><b>2</b><span>timed take-homes before day 49</span></div>
       </div>
       <div class="phases" id="phases"></div>
     </section>
@@ -282,13 +282,13 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
       </div>
       <div class="cols">
         <div class="card">
-          <h3>Resume tweaks before applying</h3>
+          <h3>Payments terms to explain clearly</h3>
           <ul>
-            <li>Add the real LinkedIn URL. The resume currently shows the word "LinkedIn" with no link.</li>
-            <li>Keep two versions: <b>Payments / Fintech</b> (lead with PayPal bullets) and <b>Growth / Experimentation</b> (lead with funnels, cohorts and A/B tests).</li>
-            <li>Mirror each posting's exact title in the headline line (for example "Product Data Analyst").</li>
-            <li>Add a city to the PayPal line so applicant tracking systems can filter by location.</li>
-            <li>For Senior roles, total the experience as 3+ years in the summary and lead with scope (20+ use cases, 9 launches).</li>
+            <li><b>Authorization rate:</b> approved ÷ attempted. Split by issuer, method, country and amount bucket.</li>
+            <li><b>Soft vs. hard declines:</b> soft declines (insufficient funds, do-not-honor) can be retried; hard declines (stolen card) can't.</li>
+            <li><b>Interchange and fees:</b> why a merchant cares about payment method mix.</li>
+            <li><b>3DS and step-up:</b> the trade-off between conversion and fraud, with chargeback rate as the guardrail.</li>
+            <li><b>Network tokens and account updater:</b> how they lift recurring-billing success.</li>
           </ul>
         </div>
         <div class="card">
@@ -316,7 +316,7 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 (function () {
   var ROLES = window.ROLES || [], TARGETS = window.TARGETS || [];
   var KEY = "anannya-jobsearch-v1";
-  var state = { status: {}, done: {} };
+  var state = { status: {}, done2: {} };
   try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -396,55 +396,53 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
   /* ---------- 60-day plan ---------- */
   var START = new Date(2026, 11, 30); // Day 1 = Wed Dec 30, 2026
   var PHASES = [
-    { name: "Launch", from: 1, to: 7, goal: "Get materials ready and send the first wave of applications to every apply-now role.", tasks: [
-      ["Finalize two resume versions (Payments/Fintech and Growth/Experimentation) and add the LinkedIn URL", "Day 1–2"],
-      ["Update LinkedIn: headline 'Product Analyst | Payments & Experimentation | SQL · Python · Amplitude', Open to Work visible to recruiters only", "Day 2"],
-      ["Confirm the work authorization timeline and prepare a one-line answer to the sponsorship question", "Day 2"],
-      ["Apply to all 7 apply-now roles (score 80+), each with a tailored resume", "Day 3–7"],
-      ["List 40 target companies: the 30 roles here plus the 'approach directly' list", "Day 4"],
-      ["Find one referral contact at JPMC, Wise, Evolve and Toyota on LinkedIn and send messages", "Day 5–7"]
+    { name: "Baseline and story bank", from: 1, to: 7, goal: "Find the weakest interview area in week 1, then lock in the stories she'll reuse in every loop.", tasks: [
+      ["Do a timed diagnostic: 5 SQL problems in 60 minutes (funnel, retention, window functions, dedupe, date gaps)", "Day 1"],
+      ["Do a diagnostic product case out loud and record it: 'PayPal checkout conversion dropped 4% week over week'", "Day 2"],
+      ["Score both diagnostics (structure, accuracy, communication) and rank SQL, stats, product sense and behavioral from weakest to strongest", "Day 2"],
+      ["Write the 7 STAR stories from the Interview prep tab. Each should run under 2 minutes, end with a number, and include one 'what I'd do differently'.", "Day 3–5"],
+      ["Prepare a 60-second intro and a 2-minute 'walk me through your resume', then record both", "Day 5"],
+      ["Prepare 3 stories for conflict, failure and influencing without authority, drawing on the PayPal Eng, Risk and Marketing work", "Day 6–7"]
     ]},
-    { name: "Build the pipeline", from: 8, to: 14, goal: "Reach volume: 15 applications and 10 referral messages this week.", tasks: [
-      ["Apply to the 15 strong-fit roles (70–79)", "Week 2"],
-      ["Contact DFW staffing recruiters (Mastech, Medasource, LanceSoft, Robert Half, TEKsystems) to get quick interviews", "Week 2"],
-      ["UTA alumni search: Product or Data Analysts at Capital One, Schwab, Fidelity, Fiserv, Toyota Financial. Message 10.", "Week 2"],
-      ["Start 45 minutes of SQL a day (DataLemur or StrataScratch: funnels, retention, window functions)", "Daily"],
-      ["Every Monday, re-run the job search and add new postings to the tracker", "Weekly"]
+    { name: "SQL and statistics depth", from: 8, to: 21, goal: "Get technical rounds to automatic: medium SQL in under 15 minutes, and explain experiment statistics without notes.", tasks: [
+      ["Do one timed SQL set a day (3 problems on DataLemur or StrataScratch, product-analytics tagged) and track average time to solve", "Daily"],
+      ["Master these patterns: funnel conversion by step, N-day retention, rolling 7-day metrics, first and last event per user, sessionization", "Week 2"],
+      ["Work through payments-flavored SQL: auth rate by method and issuer, decline reason mix, retry success, revenue at risk", "Week 2"],
+      ["Statistics refresher: p-values, confidence intervals, power and MDE, t-test vs. z-test vs. chi-square, the central limit theorem", "Week 2"],
+      ["Do 5 experiment-design drills: hypothesis, unit of randomization, primary and guardrail metrics, sample size, run time, decision rule", "Week 3"],
+      ["Prepare experiment pitfalls: sample ratio mismatch, novelty effects, peeking, interference, Simpson's paradox. Have one example of each.", "Week 3"],
+      ["Do 2 pandas drills (groupby, merge, pivot, cohort table) in case a round uses Python instead of SQL", "Week 3"]
     ]},
-    { name: "Network and build proof", from: 15, to: 28, goal: "Turn messages into conversations and publish one portfolio case study.", tasks: [
-      ["Hold 5 coffee chats a week and ask each person for one more introduction", "Weeks 3–4"],
-      ["Publish a case study: 'Recovering failed payments', using synthetic data, SQL and a Tableau Public dashboard", "Week 3"],
-      ["Practice 3 product-sense prompts a week out loud and time each one (metric drop, North Star, sizing)", "Weeks 3–4"],
-      ["Write out the 7 STAR stories in the Interview prep tab, each under 2 minutes", "Week 3"],
-      ["Follow up on week 1–2 applications that haven't replied, using a referral or a hiring-manager note", "Week 4"],
-      ["Keep up 15 applications a week, mostly new postings under 7 days old", "Weekly"]
+    { name: "Product sense and metrics", from: 22, to: 35, goal: "Answer any product case with the same steps: clarify, set up a framework, form hypotheses, measure, recommend.", tasks: [
+      ["Do 3 product cases a week out loud with a 20-minute timer, rotating diagnosis, metric design, launch measurement and trade-offs", "Weekly"],
+      ["Define a North Star and input metrics for 4 products: merchant checkout, P2P transfers, subscription billing, a marketplace", "Week 4"],
+      ["Practice root-cause trees: split a metric drop into data issues, internal changes, external factors and segments", "Week 4"],
+      ["Payments domain refresher: authorization vs. capture, interchange, 3DS, chargebacks, network tokens, retry logic", "Week 4"],
+      ["Analyze the funnel for each of the top 7 companies (JPMC, Wise, Evolve, Toyota, Rippling, Fifth Third, isolved) with 2 hypotheses each", "Week 5"],
+      ["Practice a dashboard critique: given a messy KPI dashboard, say what to cut, add and alert on", "Week 5"]
     ]},
-    { name: "Interview loop", from: 29, to: 42, goal: "Convert screens into onsites. Aim for at least 6 recruiter screens by day 42.", tasks: [
-      ["Do 2 mock interviews a week (Pramp, Exponent, or peers): one SQL, one product or experimentation", "Weeks 5–6"],
-      ["Prepare an experiment-design walkthrough: hypothesis, MDE, guardrails, and how to read the result", "Week 5"],
-      ["Research each company's checkout or growth funnel before every interview and bring 2 hypotheses", "Per interview"],
-      ["Send a thank-you note within 24 hours that mentions one insight from the conversation", "Per interview"],
-      ["Review the funnel: if fewer than 10% of applications reach a screen, rewrite the resume summary and lean on referrals", "Day 35"]
+    { name: "Full mock loops", from: 36, to: 49, goal: "Rehearse real loops end to end, so a real onsite feels like her fifth one, not her first.", tasks: [
+      ["Do 2 full mock interviews a week (Exponent, Pramp, or ex-PayPal peers): one technical round, one product or behavioral round", "Weekly"],
+      ["Do 2 timed take-homes (3 hours each): clean the data, analyze it, and end with a one-slide recommendation and a short appendix", "Weeks 6–7"],
+      ["Record one mock a week and review it for filler words, rambling past 2 minutes, and skipping clarifying questions", "Weekly"],
+      ["Run a stakeholder role-play: a PM wants to ship a test that missed significance. Practice pushing back with data.", "Week 6"],
+      ["Prepare a presentation round: present the PayPal payment-recovery analysis in 10 minutes using synthetic numbers", "Week 7"],
+      ["Re-score against the day-2 baseline and spend the remaining days on the lowest-scoring area", "Day 49"]
     ]},
-    { name: "Close", from: 43, to: 56, goal: "Run final rounds and take-homes in parallel so offers arrive close together.", tasks: [
-      ["Ask recruiters for timelines and line up final rounds in the same 2-week window", "Week 7"],
-      ["Prepare references: a PayPal manager or peer, a Capgemini lead, and a UTA professor", "Week 7"],
-      ["Collect pay data for each role (bands in postings, Levels.fyi) and set a target and a walk-away number", "Week 7"],
-      ["Take-home playbook: state assumptions, show the SQL, end with a one-slide recommendation", "As needed"],
-      ["Keep 5 new applications a week going so the pipeline doesn't run dry", "Weekly"]
-    ]},
-    { name: "Decide", from: 57, to: 60, goal: "Negotiate, choose, and close out the search.", tasks: [
-      ["Negotiate base pay, sign-on bonus and start date. Use competing offers or bands, always politely.", "Day 57–59"],
-      ["Confirm sponsorship and immigration support in writing before accepting", "Day 58"],
-      ["Accept, tell the other companies in the pipeline, and thank everyone who referred her", "Day 60"],
-      ["If no offer yet: review the funnel numbers, fix the weakest stage, and plan the next 30 days", "Day 60"]
+    { name: "Company-specific prep and close", from: 50, to: 60, goal: "Tailor prep to each live interview, then negotiate from a position of strength.", tasks: [
+      ["Before each interview, read the posting and company blog, map the 3 most likely questions, and match a STAR story to each", "Per interview"],
+      ["Prepare 4 sharp questions for each interviewer type (recruiter, hiring manager, peer analyst, cross-functional partner)", "Per interview"],
+      ["Send a thank-you within 24 hours that includes one specific insight or follow-up idea from the conversation", "Per interview"],
+      ["Negotiation prep: collect pay bands from postings and Levels.fyi, and set a target and a walk-away number", "Day 55"],
+      ["Confirm sponsorship and immigration support in writing before accepting any offer", "Before accepting"],
+      ["Retro: list which question types went well or poorly in real interviews and add them to the drill list", "Day 60"]
     ]}
   ];
   function dayNum() { var d = Math.floor((new Date() - START) / 864e5) + 1; return Math.max(0, d); }
   function fmt(n) { var d = new Date(START); d.setDate(d.getDate() + n - 1); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
   function renderPlan() {
     var today = dayNum(), total = 0, done = 0;
-    PHASES.forEach(function (p, pi) { p.tasks.forEach(function (_, ti) { total++; if (state.done[pi + "-" + ti]) done++; }); });
+    PHASES.forEach(function (p, pi) { p.tasks.forEach(function (_, ti) { total++; if (state.done2[pi + "-" + ti]) done++; }); });
     var dayLabel = today < 1 ? "Starts " + fmt(1) : today > 60 ? "Plan complete (60 days)" : "Day " + today + " of 60";
     var pctDays = Math.min(100, Math.max(0, today / 60 * 100));
     document.getElementById("progress").innerHTML =
@@ -452,7 +450,7 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
       '<div class="bar" aria-label="Task completion"><i style="width:' + (done / total * 100) + '%"></i>' + (today >= 1 && today <= 60 ? '<span class="today" style="left:' + pctDays + '%"></span>' : '') + '</div>' +
       '<span class="lede" style="font-size:13px">Blue bar shows tasks completed. The black tick marks today. Checkmarks are saved in this browser only.</span>';
     document.getElementById("phases").innerHTML = PHASES.map(function (p, pi) {
-      var pd = p.tasks.filter(function (_, ti) { return state.done[pi + "-" + ti]; }).length;
+      var pd = p.tasks.filter(function (_, ti) { return state.done2[pi + "-" + ti]; }).length;
       var now = today >= p.from && today <= p.to;
       return '<div class="phase' + (now ? " now" : "") + '"><header>' +
         '<span class="days">Days ' + p.from + '–' + p.to + '<br>' + fmt(p.from) + ' – ' + fmt(p.to) + '</span>' +
@@ -460,13 +458,13 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
         '<span class="pct">' + pd + '/' + p.tasks.length + '</span></header><ul>' +
         p.tasks.map(function (t, ti) {
           var id = pi + "-" + ti;
-          return '<li><label><input type="checkbox" id="task-' + id + '" data-task="' + id + '"' + (state.done[id] ? " checked" : "") + '><span>' + esc(t[0]) + '<span class="k">' + esc(t[1]) + '</span></span></label></li>';
+          return '<li><label><input type="checkbox" id="task-' + id + '" data-task="' + id + '"' + (state.done2[id] ? " checked" : "") + '><span>' + esc(t[0]) + '<span class="k">' + esc(t[1]) + '</span></span></label></li>';
         }).join("") + '</ul></div>';
     }).join("");
   }
   document.getElementById("phases").addEventListener("change", function (e) {
     var id = e.target.getAttribute("data-task"); if (!id) return;
-    if (e.target.checked) state.done[id] = true; else delete state.done[id];
+    if (e.target.checked) state.done2[id] = true; else delete state.done2[id];
     save(); renderPlan();
   });
 
