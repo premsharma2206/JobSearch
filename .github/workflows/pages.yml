@@ -1,0 +1,52 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # site/index.html is written without <!doctype>/<head>/<body> (the Claude artifact host adds them).
+      # Wrap it here so it renders in standards mode on GitHub Pages.
+      - name: Build _site
+        run: |
+          mkdir -p _site
+          cp site/*.js _site/
+          python3 - <<'PY'
+          src = open("site/index.html", encoding="utf-8").read()
+          head_end = src.index("</style>") + len("</style>")
+          page = (
+              '<!doctype html>\n<html lang="en">\n<head>\n'
+              '<meta charset="utf-8">\n'
+              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+              '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}'
+              'body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>\n'
+              + src[:head_end] + '\n</head>\n<body>\n' + src[head_end:] + '\n</body>\n</html>\n'
+          )
+          open("_site/index.html", "w", encoding="utf-8").write(page)
+          PY
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
