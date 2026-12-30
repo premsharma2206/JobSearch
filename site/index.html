@@ -1,0 +1,508 @@
+<title>Anannya's Job Search</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a product-analytics workspace — sticky tab bar, summary funnel up top, then the working list. */
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --fg: #161a2c;
+  --muted: #5b6178;
+  --line: #dfe2ec;
+  --accent: #2f4fd6;
+  --accent-soft: #e6eafc;
+  --good: #137a4b;
+  --good-soft: #def3e8;
+  --warn: #9a5a00;
+  --warn-soft: #fbeed6;
+  --low: #6b6f82;
+  --low-soft: #eceef3;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1220; --surface: #171b2e; --fg: #e8eaf4; --muted: #9aa0b8; --line: #2a2f47;
+    --accent: #8ea2ff; --accent-soft: #232a4d; --good: #5fd39a; --good-soft: #15342a;
+    --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1220; --surface: #171b2e; --fg: #e8eaf4; --muted: #9aa0b8; --line: #2a2f47;
+  --accent: #8ea2ff; --accent-soft: #232a4d; --good: #5fd39a; --good-soft: #15342a;
+  --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-block: 28px 20px; display: grid; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 22px; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 500; font-size: 17px; margin: 0; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; }
+nav.tabs a { font-weight: 500; color: var(--muted); text-decoration: none; padding: 12px 14px; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+nav.tabs a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+main .wrap { padding-block: 28px 64px; display: grid; gap: 28px; }
+section.view { display: grid; gap: 24px; }
+
+/* funnel */
+.funnel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.funnel > div { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; }
+.funnel .n { font-family: var(--font-display); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.funnel .l { font-size: 13px; color: var(--muted); }
+.funnel .r { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+@media (max-width: 640px) { .funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .funnel > div:first-child { grid-column: 1 / -1; } }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; border: 0; background: none; color: var(--muted); padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+input[type="search"], select { font: inherit; font-size: 14px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.count { font-size: 13px; color: var(--muted); margin-left: auto; }
+
+/* role rows */
+.roles { display: grid; gap: 10px; }
+.role { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: start; }
+.score { width: 64px; height: 64px; border-radius: 8px; display: grid; place-content: center; text-align: center; }
+.score b { font-family: var(--font-display); font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.score span { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+.t1 { background: var(--good-soft); color: var(--good); }
+.t2 { background: var(--accent-soft); color: var(--accent); }
+.t3 { background: var(--low-soft); color: var(--low); }
+.role .meta { display: grid; gap: 6px; min-width: 0; }
+.role a.title { font-weight: 600; font-size: 16px; color: var(--fg); text-decoration: none; }
+.role a.title:hover { color: var(--accent); text-decoration: underline; }
+.sub { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.sub .pay { color: var(--fg); font-family: var(--font-mono); font-size: 12.5px; }
+.badge { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+.badge.ok { background: var(--good-soft); color: var(--good); }
+.badge.check { background: var(--warn-soft); color: var(--warn); }
+.fit { font-size: 14px; margin: 0; }
+.fit strong { font-weight: 600; }
+.gap { font-size: 13.5px; color: var(--muted); margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.role .act { display: grid; gap: 8px; justify-items: end; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; padding: 7px 12px; border-radius: 6px; background: var(--accent); color: var(--surface); border: 0; cursor: pointer; white-space: nowrap; }
+.btn.ghost { background: none; color: var(--accent); border: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .role { grid-template-columns: 52px minmax(0, 1fr); }
+  .score { width: 52px; height: 52px; }
+  .role .act { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; }
+}
+.note { font-size: 13px; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; max-width: 80ch; }
+
+.targets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.target { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; background: var(--surface); }
+.target .w { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.target p { margin: 4px 0 0; font-size: 13.5px; }
+
+/* plan */
+.progress { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.progress .row { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.progress .big { font-family: var(--font-display); font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--low-soft); overflow: hidden; position: relative; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.bar .today { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--fg); }
+.phases { display: grid; gap: 14px; }
+.phase { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.phase > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.phase .days { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.phase .goal { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.phase .pct { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.phase.now { border-color: var(--accent); }
+.phase.now > header { background: var(--accent-soft); }
+.phase ul { list-style: none; margin: 0; padding: 6px 0; }
+.phase li label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 8px 16px; cursor: pointer; }
+.phase li label:hover { background: var(--bg); }
+.phase input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--accent); }
+.phase li .k { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-left: 6px; }
+.phase input:checked + span { color: var(--muted); text-decoration: line-through; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.kpi b { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; display: block; }
+.kpi span { font-size: 13px; color: var(--muted); }
+
+/* prep + outreach */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.card p { margin: 0; font-size: 14px; }
+table.star { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table.star th, table.star td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.star th { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+table.star tr:last-child td { border-bottom: 0; }
+table.star td:first-child { font-weight: 600; min-width: 160px; }
+.script { font-size: 14px; white-space: pre-wrap; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 0; font-family: var(--font-body); }
+.card .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.toast { font-size: 12px; color: var(--good); min-height: 1em; }
+@media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s ease; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Job search · Product Analyst · Irving, TX · open to relocate</div>
+    <h1>Anannya Chamat: target roles and 60-day plan</h1>
+    <p class="lede">30 current openings scored against her resume, plus the plan that turns them into offers by late February 2027. Track each application here and the funnel at the top of Roles updates itself.</p>
+    <div class="chips">
+      <span class="chip">3+ yrs product analytics</span><span class="chip">PayPal · Capgemini</span><span class="chip">SQL · Python · Amplitude · Mixpanel</span><span class="chip">A/B testing</span><span class="chip">MS IS, UT Arlington '26</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#roles" data-view="roles">Roles</a>
+    <a href="#plan" data-view="plan">60-day plan</a>
+    <a href="#prep" data-view="prep">Interview prep</a>
+    <a href="#outreach" data-view="outreach">Outreach kit</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- ROLES -->
+    <section class="view" id="view-roles">
+      <div class="funnel" id="funnel" aria-label="Application funnel"></div>
+
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Fit tier">
+          <button type="button" data-tier="all" aria-pressed="true">All</button>
+          <button type="button" data-tier="1" aria-pressed="false">Apply now (80+)</button>
+          <button type="button" data-tier="2" aria-pressed="false">Strong (70–79)</button>
+          <button type="button" data-tier="3" aria-pressed="false">Backup</button>
+        </div>
+        <select id="region" aria-label="Location">
+          <option value="all">Any location</option>
+          <option value="dfw">Dallas–Fort Worth</option>
+          <option value="remote">Remote</option>
+          <option value="relocate">Relocation</option>
+          <option value="check">Location to confirm</option>
+        </select>
+        <select id="statusFilter" aria-label="Status">
+          <option value="all">Any status</option>
+          <option value="todo">Not applied yet</option>
+          <option value="active">In progress</option>
+        </select>
+        <input type="search" id="q" placeholder="Search company, title, tag" aria-label="Search roles">
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="roles" id="roles"></div>
+
+      <p class="note">Scores out of 100, weighted as role and title 30, domain 25, skills 25, seniority 10, location 10. <b>Open on board</b> means the posting was read on the employer's own careers site on Dec 29, 2026. Every other posting came from a job site, so open its link and confirm it is still live before tailoring the resume. Check each employer's visa sponsorship policy before applying.</p>
+
+      <div style="display:grid;gap:12px">
+        <h2>Companies to approach directly</h2>
+        <p class="lede">These companies had no matching posting in this search but are a strong fit. Check their careers pages weekly and look for referrals through UTA alumni and former PayPal colleagues.</p>
+        <div class="targets" id="targets"></div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="view" id="view-plan" hidden>
+      <div class="progress" id="progress"></div>
+      <div class="kpis">
+        <div class="kpi"><b>15</b><span>tailored applications a week</span></div>
+        <div class="kpi"><b>10</b><span>referral or hiring-manager messages a week</span></div>
+        <div class="kpi"><b>5</b><span>coffee chats a week from week 3</span></div>
+        <div class="kpi"><b>2</b><span>mock interviews a week from week 4</span></div>
+        <div class="kpi"><b>45 min</b><span>SQL practice a day</span></div>
+      </div>
+      <div class="phases" id="phases"></div>
+    </section>
+
+    <!-- PREP -->
+    <section class="view" id="view-prep" hidden>
+      <div class="cols">
+        <div class="card">
+          <h3>SQL round</h3>
+          <ul>
+            <li>Window functions: <code>ROW_NUMBER</code>, <code>LAG</code>, running totals, 7-day rolling averages</li>
+            <li>Funnel query: session → add payment → submit → authorized, conversion at each step</li>
+            <li>Cohort retention table by signup week</li>
+            <li>Decline-rate by payment method and merchant segment (her PayPal work, rebuilt from scratch)</li>
+            <li>Dedupe, NULL handling, self-joins, date spines</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Experimentation round</h3>
+          <ul>
+            <li>Sample size and power: MDE, baseline rate, α and β</li>
+            <li>Choosing a primary metric versus guardrails (latency, refunds, support contacts)</li>
+            <li>Sample ratio mismatch, novelty effects, peeking</li>
+            <li>When not to A/B test: network effects, low traffic, changes that can't be rolled back</li>
+            <li>Read a result: significant on conversion but guardrail down, so what next?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Product sense round</h3>
+          <ul>
+            <li>"Checkout conversion dropped 5% yesterday. Walk me through it." Split it into data, internal changes, external factors and segments</li>
+            <li>Define a North Star and input metrics for a merchant payments product</li>
+            <li>Size the opportunity for a new payment method</li>
+            <li>Prioritize three roadmap items using impact, confidence and effort</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <h2>STAR stories from the resume</h2>
+        <div class="tablewrap">
+          <table class="star">
+            <thead><tr><th>Story</th><th>Use it for</th><th>Key number</th></tr></thead>
+            <tbody>
+              <tr><td>Payment failure recovery</td><td>Biggest impact, data-driven decision, SQL depth</td><td>4.6M+ transactions → ~$420K annual opportunity</td></tr>
+              <tr><td>30+ metric framework</td><td>Defining metrics, influencing roadmap, ambiguity</td><td>Covered authorization through merchant activation</td></tr>
+              <tr><td>Six checkout experiments</td><td>Experiment design, guardrails, stakeholder trade-offs</td><td>800K+ sessions analyzed in SQL and pandas</td></tr>
+              <tr><td>Nine payment launches</td><td>Cross-functional work with Eng, Risk, Marketing; launch under pressure</td><td>UAT, API validation, post-launch tracking</td></tr>
+              <tr><td>Power BI KPI suite</td><td>Automation, saving the team time</td><td>30+ KPIs, ~16 hours a month of manual reporting removed</td></tr>
+              <tr><td>Checkout and fulfillment friction</td><td>Turning analysis into savings</td><td>20M+ orders → ~$70K a year saved</td></tr>
+              <tr><td>Data-quality automation</td><td>Initiative, catching problems early</td><td>7 hours a week of reconciliation removed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="card">
+          <h3>Resume tweaks before applying</h3>
+          <ul>
+            <li>Add the real LinkedIn URL. The resume currently shows the word "LinkedIn" with no link.</li>
+            <li>Keep two versions: <b>Payments / Fintech</b> (lead with PayPal bullets) and <b>Growth / Experimentation</b> (lead with funnels, cohorts and A/B tests).</li>
+            <li>Mirror each posting's exact title in the headline line (for example "Product Data Analyst").</li>
+            <li>Add a city to the PayPal line so applicant tracking systems can filter by location.</li>
+            <li>For Senior roles, total the experience as 3+ years in the summary and lead with scope (20+ use cases, 9 launches).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Questions to ask them</h3>
+          <ul>
+            <li>How do analysts and PMs split ownership of metric definitions?</li>
+            <li>What does the experimentation platform look like, and how many tests run a quarter?</li>
+            <li>What would a great first 90 days look like in this role?</li>
+            <li>Which decision made in the last six months was most influenced by analytics?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTREACH -->
+    <section class="view" id="view-outreach" hidden>
+      <div class="cols" id="scripts"></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="roles.js"></script>
+<script>
+(function () {
+  var ROLES = window.ROLES || [], TARGETS = window.TARGETS || [];
+  var KEY = "anannya-jobsearch-v1";
+  var state = { status: {}, done: {} };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var STATUSES = [["todo","Not applied"],["applied","Applied"],["screen","Recruiter screen"],["interview","Interviewing"],["offer","Offer"],["closed","Closed / rejected"]];
+  var RANK = { todo: 0, applied: 1, screen: 2, interview: 3, offer: 4, closed: 1 };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); }
+  function tier(r) { return r.score >= 80 ? 1 : r.score >= 70 ? 2 : 3; }
+
+  /* ---------- roles ---------- */
+  var filt = { tier: "all", region: "all", status: "all", q: "" };
+  function renderFunnel() {
+    var c = { applied: 0, screen: 0, interview: 0, offer: 0 };
+    ROLES.forEach(function (r) {
+      var st = state.status[r.id] || "todo", k = RANK[st];
+      if (st === "closed") { c.applied++; return; }
+      if (k >= 1) c.applied++; if (k >= 2) c.screen++; if (k >= 3) c.interview++; if (k >= 4) c.offer++;
+    });
+    function rate(a, b) { return b ? Math.round(a / b * 100) + "% of previous" : "—"; }
+    document.getElementById("funnel").innerHTML =
+      '<div><span class="n">' + ROLES.length + '</span><span class="l">Roles in pipeline</span><span class="r">' + ROLES.filter(function (r) { return tier(r) === 1; }).length + ' rated apply now</span></div>' +
+      '<div><span class="n">' + c.applied + '</span><span class="l">Applied</span><span class="r">' + rate(c.applied, ROLES.length) + '</span></div>' +
+      '<div><span class="n">' + c.screen + '</span><span class="l">Recruiter screens</span><span class="r">' + rate(c.screen, c.applied) + '</span></div>' +
+      '<div><span class="n">' + c.interview + '</span><span class="l">Interviews</span><span class="r">' + rate(c.interview, c.screen) + '</span></div>' +
+      '<div><span class="n">' + c.offer + '</span><span class="l">Offers</span><span class="r">' + rate(c.offer, c.interview) + '</span></div>';
+  }
+  function renderRoles() {
+    var q = filt.q.toLowerCase();
+    var list = ROLES.filter(function (r) {
+      var st = state.status[r.id] || "todo";
+      if (filt.tier !== "all" && String(tier(r)) !== filt.tier) return false;
+      if (filt.region !== "all" && r.region !== filt.region) return false;
+      if (filt.status === "todo" && st !== "todo") return false;
+      if (filt.status === "active" && !(st === "applied" || st === "screen" || st === "interview" || st === "offer")) return false;
+      if (q && (r.company + " " + r.title + " " + r.location + " " + r.tags.join(" ")).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return b.score - a.score; });
+    document.getElementById("count").textContent = list.length + " of " + ROLES.length + " roles";
+    document.getElementById("roles").innerHTML = list.length ? list.map(function (r) {
+      var t = tier(r), st = state.status[r.id] || "todo";
+      var label = t === 1 ? "Apply now" : t === 2 ? "Strong" : "Backup";
+      return '<article class="role">' +
+        '<div class="score t' + t + '"><b>' + r.score + '</b><span>' + label + '</span></div>' +
+        '<div class="meta">' +
+          '<a class="title" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' +
+          '<div class="sub"><span><b>' + esc(r.company) + '</b></span><span>' + esc(r.location) + '</span>' +
+            (r.salary ? '<span class="pay">' + esc(r.salary) + '</span>' : '') +
+            '<span>Posted ' + esc(r.posted) + '</span>' +
+            (r.verified ? '<span class="badge ok">Open on board</span>' : '<span class="badge check">Confirm still open</span>') + '</div>' +
+          '<p class="fit"><strong>Why she fits:</strong> ' + esc(r.why) + '</p>' +
+          '<p class="gap"><strong>Watch:</strong> ' + esc(r.gap) + '</p>' +
+          '<div class="tags">' + r.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join("") + '</div>' +
+        '</div>' +
+        '<div class="act"><select id="st-' + r.id + '" data-id="' + r.id + '" aria-label="Status for ' + esc(r.company) + '">' +
+          STATUSES.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === st ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") +
+        '</select><a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open posting</a></div>' +
+      '</article>';
+    }).join("") : '<p class="lede">No roles match these filters. Clear the search or pick another tier.</p>';
+  }
+  document.getElementById("roles").addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-id"); if (!id) return;
+    state.status[id] = e.target.value; save(); renderFunnel();
+    if (filt.status !== "all") renderRoles();
+  });
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true"); filt.tier = b.getAttribute("data-tier"); renderRoles();
+    });
+  });
+  document.getElementById("region").addEventListener("change", function (e) { filt.region = e.target.value; renderRoles(); });
+  document.getElementById("statusFilter").addEventListener("change", function (e) { filt.status = e.target.value; renderRoles(); });
+  document.getElementById("q").addEventListener("input", function (e) { filt.q = e.target.value; renderRoles(); });
+  document.getElementById("targets").innerHTML = TARGETS.map(function (t) {
+    return '<div class="target"><h3>' + esc(t.company) + '</h3><span class="w">' + esc(t.where) + '</span><p>' + esc(t.why) + '</p></div>';
+  }).join("");
+
+  /* ---------- 60-day plan ---------- */
+  var START = new Date(2026, 11, 30); // Day 1 = Wed Dec 30, 2026
+  var PHASES = [
+    { name: "Launch", from: 1, to: 7, goal: "Get materials ready and send the first wave of applications to every apply-now role.", tasks: [
+      ["Finalize two resume versions (Payments/Fintech and Growth/Experimentation) and add the LinkedIn URL", "Day 1–2"],
+      ["Update LinkedIn: headline 'Product Analyst | Payments & Experimentation | SQL · Python · Amplitude', Open to Work visible to recruiters only", "Day 2"],
+      ["Confirm the work authorization timeline and prepare a one-line answer to the sponsorship question", "Day 2"],
+      ["Apply to all 7 apply-now roles (score 80+), each with a tailored resume", "Day 3–7"],
+      ["List 40 target companies: the 30 roles here plus the 'approach directly' list", "Day 4"],
+      ["Find one referral contact at JPMC, Wise, Evolve and Toyota on LinkedIn and send messages", "Day 5–7"]
+    ]},
+    { name: "Build the pipeline", from: 8, to: 14, goal: "Reach volume: 15 applications and 10 referral messages this week.", tasks: [
+      ["Apply to the 15 strong-fit roles (70–79)", "Week 2"],
+      ["Contact DFW staffing recruiters (Mastech, Medasource, LanceSoft, Robert Half, TEKsystems) to get quick interviews", "Week 2"],
+      ["UTA alumni search: Product or Data Analysts at Capital One, Schwab, Fidelity, Fiserv, Toyota Financial. Message 10.", "Week 2"],
+      ["Start 45 minutes of SQL a day (DataLemur or StrataScratch: funnels, retention, window functions)", "Daily"],
+      ["Every Monday, re-run the job search and add new postings to the tracker", "Weekly"]
+    ]},
+    { name: "Network and build proof", from: 15, to: 28, goal: "Turn messages into conversations and publish one portfolio case study.", tasks: [
+      ["Hold 5 coffee chats a week and ask each person for one more introduction", "Weeks 3–4"],
+      ["Publish a case study: 'Recovering failed payments', using synthetic data, SQL and a Tableau Public dashboard", "Week 3"],
+      ["Practice 3 product-sense prompts a week out loud and time each one (metric drop, North Star, sizing)", "Weeks 3–4"],
+      ["Write out the 7 STAR stories in the Interview prep tab, each under 2 minutes", "Week 3"],
+      ["Follow up on week 1–2 applications that haven't replied, using a referral or a hiring-manager note", "Week 4"],
+      ["Keep up 15 applications a week, mostly new postings under 7 days old", "Weekly"]
+    ]},
+    { name: "Interview loop", from: 29, to: 42, goal: "Convert screens into onsites. Aim for at least 6 recruiter screens by day 42.", tasks: [
+      ["Do 2 mock interviews a week (Pramp, Exponent, or peers): one SQL, one product or experimentation", "Weeks 5–6"],
+      ["Prepare an experiment-design walkthrough: hypothesis, MDE, guardrails, and how to read the result", "Week 5"],
+      ["Research each company's checkout or growth funnel before every interview and bring 2 hypotheses", "Per interview"],
+      ["Send a thank-you note within 24 hours that mentions one insight from the conversation", "Per interview"],
+      ["Review the funnel: if fewer than 10% of applications reach a screen, rewrite the resume summary and lean on referrals", "Day 35"]
+    ]},
+    { name: "Close", from: 43, to: 56, goal: "Run final rounds and take-homes in parallel so offers arrive close together.", tasks: [
+      ["Ask recruiters for timelines and line up final rounds in the same 2-week window", "Week 7"],
+      ["Prepare references: a PayPal manager or peer, a Capgemini lead, and a UTA professor", "Week 7"],
+      ["Collect pay data for each role (bands in postings, Levels.fyi) and set a target and a walk-away number", "Week 7"],
+      ["Take-home playbook: state assumptions, show the SQL, end with a one-slide recommendation", "As needed"],
+      ["Keep 5 new applications a week going so the pipeline doesn't run dry", "Weekly"]
+    ]},
+    { name: "Decide", from: 57, to: 60, goal: "Negotiate, choose, and close out the search.", tasks: [
+      ["Negotiate base pay, sign-on bonus and start date. Use competing offers or bands, always politely.", "Day 57–59"],
+      ["Confirm sponsorship and immigration support in writing before accepting", "Day 58"],
+      ["Accept, tell the other companies in the pipeline, and thank everyone who referred her", "Day 60"],
+      ["If no offer yet: review the funnel numbers, fix the weakest stage, and plan the next 30 days", "Day 60"]
+    ]}
+  ];
+  function dayNum() { var d = Math.floor((new Date() - START) / 864e5) + 1; return Math.max(0, d); }
+  function fmt(n) { var d = new Date(START); d.setDate(d.getDate() + n - 1); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function renderPlan() {
+    var today = dayNum(), total = 0, done = 0;
+    PHASES.forEach(function (p, pi) { p.tasks.forEach(function (_, ti) { total++; if (state.done[pi + "-" + ti]) done++; }); });
+    var dayLabel = today < 1 ? "Starts " + fmt(1) : today > 60 ? "Plan complete (60 days)" : "Day " + today + " of 60";
+    var pctDays = Math.min(100, Math.max(0, today / 60 * 100));
+    document.getElementById("progress").innerHTML =
+      '<div class="row"><span class="big">' + dayLabel + '</span><span class="lede">' + done + ' of ' + total + ' tasks done · ' + fmt(1) + ' to ' + fmt(60) + ', 2027</span></div>' +
+      '<div class="bar" aria-label="Task completion"><i style="width:' + (done / total * 100) + '%"></i>' + (today >= 1 && today <= 60 ? '<span class="today" style="left:' + pctDays + '%"></span>' : '') + '</div>' +
+      '<span class="lede" style="font-size:13px">Blue bar shows tasks completed. The black tick marks today. Checkmarks are saved in this browser only.</span>';
+    document.getElementById("phases").innerHTML = PHASES.map(function (p, pi) {
+      var pd = p.tasks.filter(function (_, ti) { return state.done[pi + "-" + ti]; }).length;
+      var now = today >= p.from && today <= p.to;
+      return '<div class="phase' + (now ? " now" : "") + '"><header>' +
+        '<span class="days">Days ' + p.from + '–' + p.to + '<br>' + fmt(p.from) + ' – ' + fmt(p.to) + '</span>' +
+        '<div><h3>' + esc(p.name) + (now ? ' · this week' : '') + '</h3><p class="goal">' + esc(p.goal) + '</p></div>' +
+        '<span class="pct">' + pd + '/' + p.tasks.length + '</span></header><ul>' +
+        p.tasks.map(function (t, ti) {
+          var id = pi + "-" + ti;
+          return '<li><label><input type="checkbox" id="task-' + id + '" data-task="' + id + '"' + (state.done[id] ? " checked" : "") + '><span>' + esc(t[0]) + '<span class="k">' + esc(t[1]) + '</span></span></label></li>';
+        }).join("") + '</ul></div>';
+    }).join("");
+  }
+  document.getElementById("phases").addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-task"); if (!id) return;
+    if (e.target.checked) state.done[id] = true; else delete state.done[id];
+    save(); renderPlan();
+  });
+
+  /* ---------- outreach ---------- */
+  var SCRIPTS = [
+    ["30-second pitch", "I'm a Product Analyst with 3+ years in payments and e-commerce, currently at PayPal. I work on checkout and payment-recovery journeys. Most recently I used SQL on 4.6M+ transactions to find about $420K a year in recovery opportunities, and I built the 30-metric framework our team uses in product reviews. Before that I spent two years at Capgemini running funnel and cohort analysis on 8M+ sessions. I'm looking for a product analytics role where experimentation and metrics drive real roadmap decisions."],
+    ["Referral ask (LinkedIn, under 300 characters)", "Hi [Name], I'm a Product Analyst at PayPal (checkout and payments analytics, UTA MS '26). I'm applying for the [Role] opening at [Company] and would value 10 minutes on how your team uses data. If it seems like a fit, would you be open to referring me? Thanks!"],
+    ["Hiring manager note", "Hi [Name], I just applied for [Role]. At PayPal I designed measurement plans for six checkout experiments and found about $420K a year in payment-recovery opportunities through SQL analysis of authorization failures. I'd love to bring that to [team/product]. Happy to share a short case study if it's useful."],
+    ["Recruiter reply: sponsorship question", "Thanks for asking. [State her actual status, for example: I'm authorized to work in the US now on STEM OPT through (date) and will need H-1B sponsorship after that.] I'm happy to go over the timeline in more detail."],
+    ["Follow-up after 7 days with no reply", "Hi [Name], following up on my application for [Role] (submitted [date]). One quick example of fit: I built a 30+ metric framework covering authorization through merchant activation at PayPal. I'd welcome the chance to talk."],
+    ["Thank-you after an interview", "Thank you for the conversation today, [Name]. I enjoyed discussing [specific problem]. It made me think about [one hypothesis or metric idea]. I'm excited about the role and happy to send anything else that would help."]
+  ];
+  document.getElementById("scripts").innerHTML = SCRIPTS.map(function (s, i) {
+    return '<div class="card"><div class="head"><h3>' + esc(s[0]) + '</h3><button class="btn ghost" type="button" data-copy="' + i + '">Copy</button></div>' +
+      '<pre class="script" id="script-' + i + '">' + esc(s[1]) + '</pre><span class="toast" id="toast-' + i + '"></span></div>';
+  }).join("");
+  document.getElementById("scripts").addEventListener("click", function (e) {
+    var i = e.target.getAttribute("data-copy"); if (i === null) return;
+    var pre = document.getElementById("script-" + i), toast = document.getElementById("toast-" + i);
+    function selectIt() { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); toast.textContent = "Text selected. Press Cmd+C to copy."; }
+    try {
+      navigator.clipboard.writeText(SCRIPTS[i][1]).then(function () { toast.textContent = "Copied"; }, selectIt);
+    } catch (err) { selectIt(); }
+  });
+
+  /* ---------- routing ---------- */
+  var VIEWS = ["roles", "plan", "prep", "outreach"];
+  function route() {
+    var v = (location.hash || "").replace("#", ""); if (VIEWS.indexOf(v) < 0) v = "roles";
+    VIEWS.forEach(function (x) { document.getElementById("view-" + x).hidden = x !== v; });
+    document.querySelectorAll("nav.tabs a").forEach(function (a) {
+      if (a.getAttribute("data-view") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange", route);
+
+  renderFunnel(); renderRoles(); renderPlan(); route();
+})();
+</script>
