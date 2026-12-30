@@ -6,6 +6,8 @@ Anannya Chamat's Product Analyst job search: resume-to-role matching, an interac
 - `resume/` — source resume
 - `site/index.html` — the interactive site (Roles · 60-day plan · Interview prep · Outreach kit)
 - `site/roles.js` — scored role data (edit this to add or re-score roles)
+- `site/learn.js` — beginner lessons, video links and quizzes for each interview topic
+- `site/learn-ui.js` — Learn tab rendering and interactive demos (joins, window functions, A/B simulator, sample size, funnel, payment flow, STAR builder)
 
 ## Scoring
 Each role is scored out of 100: role/title 30, domain 25, skills 25, seniority 10, location 10.

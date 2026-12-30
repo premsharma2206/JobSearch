@@ -19,6 +19,9 @@
   --warn-soft: #fbeed6;
   --low: #6b6f82;
   --low-soft: #eceef3;
+  --bad: #b3261e;
+  --bad-soft: #fbe3e1;
+  --yt: #c4302b;
   --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -27,13 +30,13 @@
   :root:not([data-theme="light"]) {
     --bg: #0f1220; --surface: #171b2e; --fg: #e8eaf4; --muted: #9aa0b8; --line: #2a2f47;
     --accent: #8ea2ff; --accent-soft: #232a4d; --good: #5fd39a; --good-soft: #15342a;
-    --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; color-scheme: dark;
+    --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; --bad: #ff8a80; --bad-soft: #3d1c1a; --yt: #d9443e; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f1220; --surface: #171b2e; --fg: #e8eaf4; --muted: #9aa0b8; --line: #2a2f47;
   --accent: #8ea2ff; --accent-soft: #232a4d; --good: #5fd39a; --good-soft: #15342a;
-  --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; color-scheme: dark;
+  --warn: #f0b75c; --warn-soft: #3a2c14; --low: #a3a7ba; --low-soft: #23273a; --bad: #ff8a80; --bad-soft: #3d1c1a; --yt: #d9443e; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
@@ -154,13 +157,128 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 .card .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .toast { font-size: 12px; color: var(--good); min-height: 1em; }
 @media (prefers-reduced-motion: no-preference) { .bar i { transition: width .3s ease; } }
+
+/* learn */
+.learn-intro { display: grid; gap: 6px; }
+.ls-top .big { font-family: var(--font-display); font-weight: 700; font-size: 26px; font-variant-numeric: tabular-nums; }
+.tracks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.trk { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.trk.on { border-color: var(--accent); background: var(--accent-soft); }
+.trk .tp { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+.code { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; letter-spacing: .04em; }
+.learn-topics { display: grid; gap: 28px; }
+.track { display: grid; gap: 8px; }
+.track > header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin-bottom: 4px; }
+.track > header .code { font-size: 13px; padding: 6px 8px; margin-top: 2px; }
+.topic { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.topic[open] { border-color: var(--accent); }
+.topic > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 28px; gap: 12px; align-items: center; padding: 14px 16px; }
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.tn { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.tt { font-weight: 600; font-size: 15.5px; }
+.tm { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.tk { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-content: center; font-size: 13px; color: var(--good); }
+.topic.done .tk { background: var(--good-soft); border-color: var(--good); }
+.tbody { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; padding: 4px 16px 20px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .tbody { grid-template-columns: minmax(0, 1fr); } .topic > summary { grid-template-columns: 44px minmax(0, 1fr) 24px; } .tm { display: none; } }
+.tbody h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+.lesson p { margin: 0; font-size: 15px; line-height: 1.65; max-width: 68ch; }
+.analogy { margin-top: 12px; padding: 12px 14px; border-radius: 6px; background: var(--warn-soft); color: var(--fg); font-size: 14.5px; display: grid; gap: 2px; }
+.analogy span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--warn); }
+pre.code { font-family: var(--font-mono); font-size: 13px; line-height: 1.55; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; margin: 0; overflow-x: auto; white-space: pre; color: var(--fg); }
+pre.code.small { font-size: 12px; padding: 8px 10px; }
+.vids { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vids a { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
+.vids a:hover { border-color: var(--accent); background: var(--accent-soft); }
+.vids b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.vids small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.play { width: 32px; height: 24px; border-radius: 6px; background: var(--yt); color: #fff; display: grid; place-content: center; font-size: 11px; }
+.play.doc { background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+.quiz { display: grid; gap: 6px; }
+.qq { margin: 0 0 2px; font-weight: 600; font-size: 14px; }
+.qo { font: inherit; font-size: 13.5px; text-align: left; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.qo:hover { border-color: var(--accent); }
+.qo.right { border-color: var(--good); background: var(--good-soft); color: var(--good); font-weight: 600; }
+.qo.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.qe { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+.learned { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; padding: 10px 12px; border-radius: 6px; background: var(--bg); font-size: 13.5px; cursor: pointer; }
+.learned input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--good); }
+.widget { margin-top: 18px; padding: 14px; border-radius: 8px; border: 1px dashed var(--accent); background: var(--accent-soft); display: grid; gap: 10px; min-width: 0; }
+.w-head { font-weight: 600; font-size: 14px; color: var(--accent); }
+.w-note { margin: 0; font-size: 13.5px; color: var(--fg); line-height: 1.55; }
+.w-tables { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+table.mini { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; background: var(--surface); }
+table.mini th, table.mini td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+table.mini th { font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; color: var(--muted); }
+table.mini td.null { color: var(--bad); font-family: var(--font-mono); font-size: 12px; }
+table.mini tr.l td, table.mini tr.r td { background: var(--warn-soft); }
+table.mini tr.alt td { background: var(--bg); }
+table.mini .new { color: var(--accent); font-weight: 600; }
+.widget .tablewrap { border-radius: 6px; background: var(--surface); }
+.w-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 14px; }
+.w-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.w-form label span { display: flex; gap: 4px; align-items: center; color: var(--fg); }
+.w-form input, .w-form select { font: inherit; font-size: 14px; width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); }
+.w-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.w-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.w-stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.w-stats b { display: block; font-family: var(--font-display); font-size: 20px; font-variant-numeric: tabular-nums; }
+.w-stats span { font-size: 12px; color: var(--muted); }
+.w-verdict { margin: 0; font-weight: 600; font-size: 14px; padding: 8px 10px; border-radius: 6px; }
+.w-verdict.ok { background: var(--good-soft); color: var(--good); }
+.w-verdict.no { background: var(--warn-soft); color: var(--warn); }
+.dots { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; max-width: 420px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--low-soft); border: 1px solid var(--line); max-width: 100%; }
+.dots i.y { background: var(--accent); border-color: var(--accent); }
+.funnel-w { display: grid; gap: 8px; }
+.fw-row { display: grid; grid-template-columns: minmax(120px, 1.2fr) 90px minmax(80px, 2fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.fw-row input { font: inherit; font-size: 13px; width: 100%; padding: 4px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--fg); }
+.fw-bar { height: 14px; background: var(--surface); border-radius: 3px; overflow: hidden; }
+.fw-bar i { display: block; height: 100%; background: var(--accent); }
+.fw-row.worst .fw-bar i { background: var(--bad); }
+.fw-row.worst .fw-r { color: var(--bad); font-weight: 600; }
+.fw-r { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+@media (max-width: 560px) { .fw-row { grid-template-columns: minmax(0, 1fr) 80px; } .fw-bar { grid-column: 1 / -1; } .fw-r { grid-column: 1 / -1; } }
+details.rca { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+details.rca summary { cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+details.rca ul { margin: 0; padding: 0 12px 10px 32px; font-size: 13.5px; display: grid; gap: 4px; }
+.pf-actors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.pf-a { font-size: 12px; text-align: center; padding: 10px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); line-height: 1.3; }
+.pf-a.from { border-color: var(--accent); background: var(--accent); color: var(--surface); font-weight: 600; }
+.pf-a.to { border-color: var(--accent); border-width: 2px; font-weight: 600; }
+@media (max-width: 560px) { .pf-actors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pf-step { background: var(--surface); border-radius: 6px; padding: 10px 12px; border: 1px solid var(--line); }
+.pf-step p { margin: 4px 0 0; font-size: 14px; }
+.pf-phase { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.star-grid { display: grid; gap: 8px; }
+.star-f { display: grid; gap: 4px; font-size: 13px; }
+.star-f b { font-family: var(--font-display); color: var(--accent); font-size: 16px; }
+.star-f textarea { font: inherit; font-size: 14px; padding: 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); resize: vertical; width: 100%; }
+.tips { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--warn); display: grid; gap: 4px; }
+.flash-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 20px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+@media (max-width: 720px) { .flash-wrap { grid-template-columns: minmax(0, 1fr); } }
+.flash-wrap h3 { margin-bottom: 4px; }
+#flash { display: grid; gap: 10px; }
+.card-flip { font: inherit; display: grid; gap: 8px; place-items: center; text-align: center; min-height: 150px; padding: 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.card-flip.back { background: var(--accent-soft); border-color: var(--accent); }
+.fc-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fc-t { font-family: var(--font-display); font-size: 22px; font-weight: 700; max-width: 40ch; text-wrap: balance; }
+.card-flip.back .fc-t { font-family: var(--font-body); font-size: 16px; font-weight: 500; }
+.fc-h { font-size: 12px; color: var(--muted); }
+.phase li { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 8px; }
+.phase li label { flex: 1 1 280px; }
+.golesson { font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 4px; padding: 4px 8px; margin: 8px 16px 8px 46px; cursor: pointer; white-space: nowrap; }
+@media (min-width: 640px) { .golesson { margin: 8px 16px 8px 0; } }
+@media (prefers-reduced-motion: no-preference) { .card-flip { transition: background .2s ease; } }
 </style>
 
 <header class="top">
   <div class="wrap">
     <div class="eyebrow">Job search · Product Analyst · Irving, TX · open to relocate</div>
     <h1>Anannya Chamat: target roles and interview prep</h1>
-    <p class="lede">30 current openings scored against her resume, plus a 60-day interview-prep plan that runs to late February 2027. Track each application here and the funnel at the top of Roles updates itself.</p>
+    <p class="lede">30 current openings scored against her resume, a Learn tab that teaches every interview topic from scratch (with videos, live demos and quizzes), and a 60-day plan that walks through it in order, ending late February 2027.</p>
     <div class="chips">
       <span class="chip">3+ yrs product analytics</span><span class="chip">PayPal · Capgemini</span><span class="chip">SQL · Python · Amplitude · Mixpanel</span><span class="chip">A/B testing</span><span class="chip">MS IS, UT Arlington '26</span>
     </div>
@@ -170,7 +288,8 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
     <a href="#roles" data-view="roles">Roles</a>
-    <a href="#plan" data-view="plan">60-day prep plan</a>
+    <a href="#learn" data-view="learn">Learn</a>
+    <a href="#plan" data-view="plan">60-day plan</a>
     <a href="#prep" data-view="prep">Interview prep</a>
     <a href="#outreach" data-view="outreach">Outreach kit</a>
   </div>
@@ -217,15 +336,30 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
       </div>
     </section>
 
+    <!-- LEARN -->
+    <section class="view" id="view-learn" hidden>
+      <div class="learn-intro">
+        <h2>Learn the interview topics from scratch</h2>
+        <p class="lede">Each lesson starts from zero: a plain-English explanation, an everyday comparison, a real example, then the best videos to watch and a quick quiz. Lessons marked with a demo have something to click and play with. Open them in plan order, or jump to any track.</p>
+      </div>
+      <div class="progress" id="learn-summary"></div>
+      <div class="flash-wrap">
+        <div><h3>Vocabulary flashcards</h3><p class="lede">Sixteen terms that come up in every loop. Try to say the meaning before flipping.</p></div>
+        <div id="flash"></div>
+      </div>
+      <div id="learn-topics" class="learn-topics"></div>
+      <div id="learn-root" hidden></div>
+    </section>
+
     <!-- PLAN -->
     <section class="view" id="view-plan" hidden>
       <div class="progress" id="progress"></div>
       <div class="kpis">
-        <div class="kpi"><b>3</b><span>timed SQL problems a day</span></div>
-        <div class="kpi"><b>3</b><span>product cases a week, out loud</span></div>
-        <div class="kpi"><b>2</b><span>full mock interviews a week from day 36</span></div>
-        <div class="kpi"><b>7</b><span>STAR stories polished by day 7</span></div>
-        <div class="kpi"><b>2</b><span>timed take-homes before day 49</span></div>
+        <div class="kpi"><b>19</b><span>lessons in the Learn tab, in plan order</span></div>
+        <div class="kpi"><b>3</b><span>SQL questions a day from day 5</span></div>
+        <div class="kpi"><b>7</b><span>STAR stories by day 22</span></div>
+        <div class="kpi"><b>5</b><span>experiment-design drills by day 32</span></div>
+        <div class="kpi"><b>2</b><span>mock interviews a week from day 43</span></div>
       </div>
       <div class="phases" id="phases"></div>
     </section>
@@ -312,11 +446,12 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
 </main>
 
 <script src="roles.js"></script>
+<script src="learn.js"></script>
 <script>
 (function () {
   var ROLES = window.ROLES || [], TARGETS = window.TARGETS || [];
   var KEY = "anannya-jobsearch-v1";
-  var state = { status: {}, done2: {} };
+  var state = { status: {}, done3: {} };
   try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) state = Object.assign(state, s); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -380,9 +515,9 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
     state.status[id] = e.target.value; save(); renderFunnel();
     if (filt.status !== "all") renderRoles();
   });
-  document.querySelectorAll(".seg button").forEach(function (b) {
+  document.querySelectorAll("#view-roles .seg button").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      document.querySelectorAll("#view-roles .seg button").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
       b.setAttribute("aria-pressed", "true"); filt.tier = b.getAttribute("data-tier"); renderRoles();
     });
   });
@@ -396,53 +531,61 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
   /* ---------- 60-day plan ---------- */
   var START = new Date(2026, 11, 30); // Day 1 = Wed Dec 30, 2026
   var PHASES = [
-    { name: "Baseline and story bank", from: 1, to: 7, goal: "Find the weakest interview area in week 1, then lock in the stories she'll reuse in every loop.", tasks: [
-      ["Do a timed diagnostic: 5 SQL problems in 60 minutes (funnel, retention, window functions, dedupe, date gaps)", "Day 1"],
-      ["Do a diagnostic product case out loud and record it: 'PayPal checkout conversion dropped 4% week over week'", "Day 2"],
-      ["Score both diagnostics (structure, accuracy, communication) and rank SQL, stats, product sense and behavioral from weakest to strongest", "Day 2"],
-      ["Write the 7 STAR stories from the Interview prep tab. Each should run under 2 minutes, end with a number, and include one 'what I'd do differently'.", "Day 3–5"],
-      ["Prepare a 60-second intro and a 2-minute 'walk me through your resume', then record both", "Day 5"],
-      ["Prepare 3 stories for conflict, failure and influencing without authority, drawing on the PayPal Eng, Risk and Marketing work", "Day 6–7"]
+    { name: "Foundations: SQL from zero, plus her story", from: 1, to: 10, goal: "Assume no prior knowledge. Learn to read and write basic SQL, and get her STAR stories started.", tasks: [
+      ["Lesson: what a database is and the first query (SELECT, WHERE, ORDER BY). Then do SQLBolt lessons 1–5.", "Day 1–2", "sql-basics"],
+      ["Lesson: summarizing with COUNT, SUM, AVG and GROUP BY. Then do SQLBolt lessons 10–12.", "Day 3–4", "sql-groupby"],
+      ["Lesson: JOINs. Click through all four join types in the demo, then do SQLBolt lessons 6–7.", "Day 5–6", "sql-joins"],
+      ["From day 5: 3 easy SQL questions a day on DataLemur. Write down the time each one takes.", "Daily"],
+      ["Lesson: the STAR method. Build the first 3 stories in the STAR builder.", "Day 7–8", "star"],
+      ["Lesson: how a card payment works. Step through the demo until she can explain it without looking.", "Day 9", "pay-flow"],
+      ["Record a 60-second intro and a 2-minute 'walk me through your resume'. Watch them back once.", "Day 10"]
     ]},
-    { name: "SQL and statistics depth", from: 8, to: 21, goal: "Get technical rounds to automatic: medium SQL in under 15 minutes, and explain experiment statistics without notes.", tasks: [
-      ["Do one timed SQL set a day (3 problems on DataLemur or StrataScratch, product-analytics tagged) and track average time to solve", "Daily"],
-      ["Master these patterns: funnel conversion by step, N-day retention, rolling 7-day metrics, first and last event per user, sessionization", "Week 2"],
-      ["Work through payments-flavored SQL: auth rate by method and issuer, decline reason mix, retry success, revenue at risk", "Week 2"],
-      ["Statistics refresher: p-values, confidence intervals, power and MDE, t-test vs. z-test vs. chi-square, the central limit theorem", "Week 2"],
-      ["Do 5 experiment-design drills: hypothesis, unit of randomization, primary and guardrail metrics, sample size, run time, decision rule", "Week 3"],
-      ["Prepare experiment pitfalls: sample ratio mismatch, novelty effects, peeking, interference, Simpson's paradox. Have one example of each.", "Week 3"],
-      ["Do 2 pandas drills (groupby, merge, pivot, cohort table) in case a round uses Python instead of SQL", "Week 3"]
+    { name: "Advanced SQL and statistics basics", from: 11, to: 22, goal: "Handle medium SQL questions, and explain averages, p-values and confidence intervals in plain words.", tasks: [
+      ["Lesson: window functions. Use the demo to compare ROW_NUMBER, running SUM and LAG.", "Day 11–13", "sql-window"],
+      ["Lesson: interview SQL patterns (CTEs, funnels, retention). Solve one of each pattern on DataLemur.", "Day 14–16", "sql-patterns"],
+      ["Lesson: averages, spread and the bell curve, plus Seeing Theory chapter 1", "Day 17", "stats-basics"],
+      ["Lesson: the Central Limit Theorem (the 3Blue1Brown video is the fun one)", "Day 18", "stats-clt"],
+      ["Lesson: p-values. Explain one out loud to a friend in under 60 seconds.", "Day 19–20", "stats-pvalue"],
+      ["Lesson: confidence intervals", "Day 21", "stats-ci"],
+      ["Finish all 7 STAR stories: impact, conflict, failure, influence, ambiguity, deadline, data quality", "Day 22", "star"],
+      ["Keep doing 3 SQL questions a day, moving to medium difficulty", "Daily"]
     ]},
-    { name: "Product sense and metrics", from: 22, to: 35, goal: "Answer any product case with the same steps: clarify, set up a framework, form hypotheses, measure, recommend.", tasks: [
-      ["Do 3 product cases a week out loud with a 20-minute timer, rotating diagnosis, metric design, launch measurement and trade-offs", "Weekly"],
-      ["Define a North Star and input metrics for 4 products: merchant checkout, P2P transfers, subscription billing, a marketplace", "Week 4"],
-      ["Practice root-cause trees: split a metric drop into data issues, internal changes, external factors and segments", "Week 4"],
-      ["Payments domain refresher: authorization vs. capture, interchange, 3DS, chargebacks, network tokens, retry logic", "Week 4"],
-      ["Analyze the funnel for each of the top 7 companies (JPMC, Wise, Evolve, Toyota, Rippling, Fifth Third, isolved) with 2 hypotheses each", "Week 5"],
-      ["Practice a dashboard critique: given a messy KPI dashboard, say what to cut, add and alert on", "Week 5"]
+    { name: "Experiments (A/B testing)", from: 23, to: 32, goal: "Design an A/B test from scratch and spot the common ways tests go wrong.", tasks: [
+      ["Lesson: statistical power and sample size. Use the calculator on 3 made-up checkout tests.", "Day 23–24", "stats-power"],
+      ["Lesson: designing an A/B test. Run the simulator with equal rates (false positives) and different rates (power).", "Day 25–27", "ab-basics"],
+      ["Lesson: ways experiments go wrong (peeking, SRM, novelty, Simpson's paradox)", "Day 28–29", "ab-pitfalls"],
+      ["Lesson: chargebacks, fraud and 3-D Secure, the conversion vs. fraud trade-off", "Day 30", "pay-risk"],
+      ["Do 5 experiment-design drills out loud: hypothesis, unit, primary metric, guardrails, sample size, duration, decision", "Day 30–32"],
+      ["Keep doing 3 SQL questions a day, including one window-function question", "Daily"]
     ]},
-    { name: "Full mock loops", from: 36, to: 49, goal: "Rehearse real loops end to end, so a real onsite feels like her fifth one, not her first.", tasks: [
-      ["Do 2 full mock interviews a week (Exponent, Pramp, or ex-PayPal peers): one technical round, one product or behavioral round", "Weekly"],
-      ["Do 2 timed take-homes (3 hours each): clean the data, analyze it, and end with a one-slide recommendation and a short appendix", "Weeks 6–7"],
-      ["Record one mock a week and review it for filler words, rambling past 2 minutes, and skipping clarifying questions", "Weekly"],
-      ["Run a stakeholder role-play: a PM wants to ship a test that missed significance. Practice pushing back with data.", "Week 6"],
-      ["Prepare a presentation round: present the PayPal payment-recovery analysis in 10 minutes using synthetic numbers", "Week 7"],
-      ["Re-score against the day-2 baseline and spend the remaining days on the lowest-scoring area", "Day 49"]
+    { name: "Product sense", from: 33, to: 42, goal: "Answer open product questions with clear structure: metrics, funnels and root-cause analysis.", tasks: [
+      ["Lesson: choosing metrics. Write a North Star, inputs and guardrails for 4 products (checkout, P2P transfers, subscriptions, a marketplace).", "Day 33–34", "prod-metrics"],
+      ["Lesson: funnels and retention. Edit the funnel demo and explain the biggest leak.", "Day 35–36", "prod-funnel"],
+      ["Lesson: root-cause analysis. Practice 3 'metric dropped' cases with the 6-step checklist, 5 minutes each.", "Day 37–38", "prod-rca"],
+      ["Analyze the funnel for each of the top 7 target companies (JPMC, Wise, Evolve, Toyota, Rippling, Fifth Third, isolved) with 2 hypotheses each", "Day 39–42"],
+      ["Do 3 product cases a week out loud on a 20-minute timer", "Weekly"]
     ]},
-    { name: "Company-specific prep and close", from: 50, to: 60, goal: "Tailor prep to each live interview, then negotiate from a position of strength.", tasks: [
+    { name: "Python and mock interviews", from: 43, to: 52, goal: "Cover pandas for take-homes, then rehearse full interviews until they feel routine.", tasks: [
+      ["Lesson: pandas basics. Do the Kaggle Learn pandas course.", "Day 43–45", "pandas"],
+      ["Do 2 mock interviews a week (Exponent, Pramp, or peers): one SQL or statistics round, one product or behavioral round", "Weekly"],
+      ["Do one timed 3-hour take-home: clean the data, analyze it, and end with a one-slide recommendation", "Day 46–48"],
+      ["Record one mock and review it for filler words, answers over 2 minutes, and skipped clarifying questions", "Day 49"],
+      ["Retake every quiz in the Learn tab and re-study any topic she can't explain out loud", "Day 50–52"]
+    ]},
+    { name: "Company-specific prep and close", from: 53, to: 60, goal: "Tailor prep to each live interview, then negotiate.", tasks: [
       ["Before each interview, read the posting and company blog, map the 3 most likely questions, and match a STAR story to each", "Per interview"],
-      ["Prepare 4 sharp questions for each interviewer type (recruiter, hiring manager, peer analyst, cross-functional partner)", "Per interview"],
-      ["Send a thank-you within 24 hours that includes one specific insight or follow-up idea from the conversation", "Per interview"],
-      ["Negotiation prep: collect pay bands from postings and Levels.fyi, and set a target and a walk-away number", "Day 55"],
+      ["Prepare 4 questions for each interviewer type (recruiter, hiring manager, peer analyst, partner team)", "Per interview"],
+      ["Send a thank-you within 24 hours that mentions one specific idea from the conversation", "Per interview"],
+      ["Negotiation prep: collect pay bands from postings and Levels.fyi, and set a target and a walk-away number", "Day 56"],
       ["Confirm sponsorship and immigration support in writing before accepting any offer", "Before accepting"],
-      ["Retro: list which question types went well or poorly in real interviews and add them to the drill list", "Day 60"]
+      ["Retro: list which question types went well or poorly, and add them to the study list", "Day 60"]
     ]}
   ];
   function dayNum() { var d = Math.floor((new Date() - START) / 864e5) + 1; return Math.max(0, d); }
   function fmt(n) { var d = new Date(START); d.setDate(d.getDate() + n - 1); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
   function renderPlan() {
     var today = dayNum(), total = 0, done = 0;
-    PHASES.forEach(function (p, pi) { p.tasks.forEach(function (_, ti) { total++; if (state.done2[pi + "-" + ti]) done++; }); });
+    PHASES.forEach(function (p, pi) { p.tasks.forEach(function (_, ti) { total++; if (state.done3[pi + "-" + ti]) done++; }); });
     var dayLabel = today < 1 ? "Starts " + fmt(1) : today > 60 ? "Plan complete (60 days)" : "Day " + today + " of 60";
     var pctDays = Math.min(100, Math.max(0, today / 60 * 100));
     document.getElementById("progress").innerHTML =
@@ -450,7 +593,7 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
       '<div class="bar" aria-label="Task completion"><i style="width:' + (done / total * 100) + '%"></i>' + (today >= 1 && today <= 60 ? '<span class="today" style="left:' + pctDays + '%"></span>' : '') + '</div>' +
       '<span class="lede" style="font-size:13px">Blue bar shows tasks completed. The black tick marks today. Checkmarks are saved in this browser only.</span>';
     document.getElementById("phases").innerHTML = PHASES.map(function (p, pi) {
-      var pd = p.tasks.filter(function (_, ti) { return state.done2[pi + "-" + ti]; }).length;
+      var pd = p.tasks.filter(function (_, ti) { return state.done3[pi + "-" + ti]; }).length;
       var now = today >= p.from && today <= p.to;
       return '<div class="phase' + (now ? " now" : "") + '"><header>' +
         '<span class="days">Days ' + p.from + '–' + p.to + '<br>' + fmt(p.from) + ' – ' + fmt(p.to) + '</span>' +
@@ -458,13 +601,20 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
         '<span class="pct">' + pd + '/' + p.tasks.length + '</span></header><ul>' +
         p.tasks.map(function (t, ti) {
           var id = pi + "-" + ti;
-          return '<li><label><input type="checkbox" id="task-' + id + '" data-task="' + id + '"' + (state.done2[id] ? " checked" : "") + '><span>' + esc(t[0]) + '<span class="k">' + esc(t[1]) + '</span></span></label></li>';
+          return '<li><label><input type="checkbox" id="task-' + id + '" data-task="' + id + '"' + (state.done3[id] ? " checked" : "") + '><span>' + esc(t[0]) + '<span class="k">' + esc(t[1]) + '</span></span></label>' +
+            (t[2] ? '<button type="button" class="golesson" data-topic="' + t[2] + '">Open lesson →</button>' : '') + '</li>';
         }).join("") + '</ul></div>';
     }).join("");
   }
+  document.getElementById("phases").addEventListener("click", function (e) {
+    var b = e.target.closest(".golesson"); if (!b) return;
+    location.hash = "learn";
+    var id = b.getAttribute("data-topic");
+    setTimeout(function () { route(); if (window.openTopic) window.openTopic(id); }, 0);
+  });
   document.getElementById("phases").addEventListener("change", function (e) {
     var id = e.target.getAttribute("data-task"); if (!id) return;
-    if (e.target.checked) state.done2[id] = true; else delete state.done2[id];
+    if (e.target.checked) state.done3[id] = true; else delete state.done3[id];
     save(); renderPlan();
   });
 
@@ -491,7 +641,7 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
   });
 
   /* ---------- routing ---------- */
-  var VIEWS = ["roles", "plan", "prep", "outreach"];
+  var VIEWS = ["roles", "learn", "plan", "prep", "outreach"];
   function route() {
     var v = (location.hash || "").replace("#", ""); if (VIEWS.indexOf(v) < 0) v = "roles";
     VIEWS.forEach(function (x) { document.getElementById("view-" + x).hidden = x !== v; });
@@ -504,3 +654,4 @@ table.star td:first-child { font-weight: 600; min-width: 160px; }
   renderFunnel(); renderRoles(); renderPlan(); route();
 })();
 </script>
+<script src="learn-ui.js"></script>
